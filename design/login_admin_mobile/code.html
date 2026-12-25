@@ -1,0 +1,199 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Admin (Mobile) — Universitas Maritim Nusantara</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-deep': '#0B2545',
+        'on-navy-deep': '#FFFFFF',
+        'navy-royal': '#13315C',
+        'on-navy-royal': '#FFFFFF',
+        'gold': '#C9A227',
+        'on-gold': '#0B2545',
+        'gold-bright': '#D4AF37',
+        'on-gold-bright': '#0B2545',
+        'gold-container': '#FFEFCE',
+        'on-gold-container': '#3D2E00',
+        'primary': '#0B2545',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#13315C',
+        'on-primary-container': '#D5E3FF',
+        'secondary': '#445F8C',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EBF1FF',
+        'on-secondary-container': '#13315C',
+        'surface': '#FFFFFF',
+        'surface-dim': '#F2F0F3',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8F9FB',
+        'surface-container': '#EFF0F9',
+        'surface-container-high': '#E3E2E5',
+        'on-surface': '#181C22',
+        'on-surface-variant': '#44474E',
+        'outline': '#74777F',
+        'outline-variant': '#E0E2EB',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'status-draft': '#E3E2E5',
+        'on-status-draft': '#303033',
+        'status-published': '#DCFCE7',
+        'on-status-published': '#14532D',
+        'status-scheduled': '#D5E3FF',
+        'on-status-scheduled': '#0B2545',
+        'status-ongoing': '#FFEFCE',
+        'on-status-ongoing': '#584400',
+        'status-completed': '#14532D',
+        'on-status-completed': '#FFFFFF',
+        'status-cancelled': '#FFDAD6',
+        'on-status-cancelled': '#93000A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-navy-deep text-on-surface font-body antialiased min-h-[884px] flex items-center justify-center p-4 relative overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Ornamen Garis Gelombang Halus -->
+  <svg class="absolute bottom-0 left-0 w-full h-32 text-gold opacity-15 pointer-events-none" viewBox="0 0 390 128" fill="none" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 84 C 95 54, 195 112, 290 78 C 335 62, 365 92, 390 74" stroke="currentColor" stroke-width="1.5"></path>
+    <path d="M0 106 C 110 78, 210 124, 320 96 C 350 88, 375 110, 390 98" stroke="currentColor" stroke-width="1"></path>
+  </svg>
+
+  <!-- Kartu Login Mobile -->
+  <main class="relative z-10 w-full max-w-sm">
+    <div class="bg-surface-container-lowest rounded-md shadow-lg border border-outline-variant p-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Logo & Judul -->
+      <div class="flex flex-col items-center text-center gap-gutter-sm">
+        <div class="w-12 h-12 rounded-md bg-navy-deep border-2 border-gold flex items-center justify-center">
+          <svg class="w-7 h-7 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="5" r="2"></circle>
+            <line x1="12" y1="7" x2="12" y2="21"></line>
+            <path d="M5 12H2a10 10 0 0 0 20 0h-3"></path>
+            <line x1="8" y1="10" x2="16" y2="10"></line>
+          </svg>
+        </div>
+        <div class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-secondary uppercase" data-design-text-token="label-md">UMN · Portal Institusi</span>
+          <h1 class="font-headline text-headline-sm text-navy-deep" data-design-text-token="headline-sm">Masuk ke Panel Admin</h1>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Universitas Maritim Nusantara</p>
+        </div>
+      </div>
+
+      <!-- Form Login -->
+      <form class="flex flex-col gap-gutter-md" action="#" method="post">
+        <div class="flex flex-col gap-1.5">
+          <label for="mobile-login-email" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Email</label>
+          <div class="relative">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">mail</span>
+            <input id="mobile-login-email" name="email" type="email" autocomplete="email" placeholder="admin@umn-maritim.ac.id" value="admin@umn-maritim.ac.id" class="w-full pl-10 pr-3 py-2.5 rounded border border-outline bg-surface text-on-surface font-body text-body-md focus:border-navy-deep focus:ring-1 focus:ring-navy-deep">
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="mobile-login-password" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Kata Sandi</label>
+          <div class="relative">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">lock</span>
+            <input id="mobile-login-password" name="password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" value="••••••••••••" class="w-full pl-10 pr-10 py-2.5 rounded border border-outline bg-surface text-on-surface font-body text-body-md focus:border-navy-deep focus:ring-1 focus:ring-navy-deep">
+            <button type="button" id="mobile-toggle-password" aria-label="Tampilkan kata sandi" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-on-surface-variant hover:text-navy-deep rounded">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="pt-gutter-xs">
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-gold text-on-gold font-label text-label-lg hover:bg-gold-bright transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
+            <span data-design-text-token="label-lg">Masuk</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- Tautan Kembali -->
+      <div class="pt-gutter-sm border-t border-outline-variant text-center">
+        <a href="#" class="inline-flex items-center gap-1.5 font-label text-label-md text-secondary hover:text-navy-deep transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-md">Kembali ke situs</span>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const pwdInput = document.getElementById('mobile-login-password');
+    const toggleBtn = document.getElementById('mobile-toggle-password');
+    if (pwdInput && toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        const isPwd = pwdInput.type === 'password';
+        pwdInput.type = isPwd ? 'text' : 'password';
+        toggleBtn.querySelector('span').textContent = isPwd ? 'visibility_off' : 'visibility';
+      });
+    }
+  </script>
+
+
+</body></html>

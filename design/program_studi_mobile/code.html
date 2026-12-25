@@ -1,0 +1,225 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Program Studi — Universitas Maritim Nusantara (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-deep': '#0B2545',
+        'on-navy-deep': '#FFFFFF',
+        'navy-royal': '#13315C',
+        'on-navy-royal': '#FFFFFF',
+        'gold': '#C9A227',
+        'on-gold': '#0B2545',
+        'gold-bright': '#D4AF37',
+        'on-gold-bright': '#0B2545',
+        'gold-container': '#FFEFCE',
+        'on-gold-container': '#3D2E00',
+        'primary': '#0B2545',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#13315C',
+        'on-primary-container': '#D5E3FF',
+        'secondary': '#445F8C',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EBF1FF',
+        'on-secondary-container': '#13315C',
+        'surface': '#FFFFFF',
+        'surface-dim': '#F2F0F3',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8F9FB',
+        'surface-container': '#EFF0F9',
+        'surface-container-high': '#E3E2E5',
+        'on-surface': '#181C22',
+        'on-surface-variant': '#44474E',
+        'outline': '#74777F',
+        'outline-variant': '#E0E2EB',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'status-draft': '#E3E2E5',
+        'on-status-draft': '#303033',
+        'status-published': '#DCFCE7',
+        'on-status-published': '#14532D',
+        'status-scheduled': '#D5E3FF',
+        'on-status-scheduled': '#0B2545',
+        'status-ongoing': '#FFEFCE',
+        'on-status-ongoing': '#584400',
+        'status-completed': '#14532D',
+        'on-status-completed': '#FFFFFF',
+        'status-cancelled': '#FFDAD6',
+        'on-status-cancelled': '#93000A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <header class="bg-navy-deep text-on-navy-deep border-b border-navy-royal sticky top-0 z-30">
+    <div class="px-gutter-md h-16 flex items-center justify-between gap-gutter-md">
+      <a href="#" class="flex items-center gap-gutter-sm rounded">
+        <div class="w-9 h-9 rounded bg-navy-royal border border-gold flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="5" r="2"></circle><line x1="12" y1="7" x2="12" y2="21"></line><path d="M5 12H2a10 10 0 0 0 20 0h-3"></path><line x1="8" y1="10" x2="16" y2="10"></line>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-on-navy-deep" data-design-text-token="title-md">UMN</span>
+          <span class="font-body text-label-sm text-on-primary-container" data-design-text-token="label-sm">Maritim Nusantara</span>
+        </div>
+      </a>
+      <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Buka menu navigasi" aria-expanded="false" class="inline-flex items-center justify-center w-11 h-11 rounded border border-gold bg-navy-royal text-on-navy-royal">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+      </button>
+    </div>
+    <nav id="mobile-menu-panel" aria-label="Navigasi mobile" class="hidden bg-navy-royal border-t border-navy-deep px-gutter-md py-gutter-md flex flex-col gap-gutter-xs">
+      <a href="#" class="px-gutter-sm py-3 rounded font-label text-label-lg text-on-navy-royal" data-design-text-token="label-lg">Beranda</a>
+      <a href="#" class="px-gutter-sm py-3 rounded font-label text-label-lg text-on-navy-royal" data-design-text-token="label-lg">Berita</a>
+      <a href="#" class="px-gutter-sm py-3 rounded font-label text-label-lg text-on-navy-royal" data-design-text-token="label-lg">Pengumuman</a>
+      <a href="#" class="px-gutter-sm py-3 rounded font-label text-label-lg text-on-navy-royal" data-design-text-token="label-lg">Visi &amp; Misi</a>
+      <a href="#" aria-current="page" class="px-gutter-sm py-3 rounded font-label text-label-lg text-gold bg-navy-deep" data-design-text-token="label-lg">Program Studi</a>
+      <a href="#" class="px-gutter-sm py-3 rounded font-label text-label-lg text-on-navy-royal" data-design-text-token="label-lg">Fasilitas</a>
+      <a href="#" class="px-gutter-sm py-3 rounded font-label text-label-lg text-on-navy-royal" data-design-text-token="label-lg">Pelatihan Bahari</a>
+      <a href="#" class="px-gutter-sm py-3 rounded font-label text-label-lg text-on-navy-royal" data-design-text-token="label-lg">Jadwal Kapal Latih</a>
+    </nav>
+  </header>
+
+  <main class="flex-1 bg-surface px-gutter-md py-gutter-lg flex flex-col gap-gutter-lg">
+    <div class="flex flex-col gap-gutter-xs border-b border-outline-variant pb-gutter-md">
+      <h1 class="font-headline text-headline-lg-mobile text-navy-deep" data-design-text-token="headline-lg-mobile">Program Studi</h1>
+      <div class="w-10 h-1 bg-gold rounded-full"></div>
+      <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Jenjang D3, S1, dan S2 di bidang kelautan dan teknologi maritim.</p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-gutter-md">
+      <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between">
+          <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-gold-container text-on-gold-container font-label text-label-md" data-design-text-token="label-md">D3</span>
+          <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Fakultas Ilmu Pelayaran</span>
+        </div>
+        <h2 class="font-title text-title-lg text-navy-deep" data-design-text-token="title-lg">Nautika</h2>
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Mempersiapkan perwira dek kapal niaga yang menguasai navigasi elektronik dan hukum maritim.</p>
+      </article>
+
+      <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between">
+          <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-gold-container text-on-gold-container font-label text-label-md" data-design-text-token="label-md">D3</span>
+          <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Fakultas Ilmu Pelayaran</span>
+        </div>
+        <h2 class="font-title text-title-lg text-navy-deep" data-design-text-token="title-lg">Teknika</h2>
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Mendidik ahli mesin kapal dalam pengoperasian dan perawatan sistem propulsi kapal laut.</p>
+      </article>
+
+      <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between">
+          <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md" data-design-text-token="label-md">S1</span>
+          <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Fakultas Teknologi Kelautan</span>
+        </div>
+        <h2 class="font-title text-title-lg text-navy-deep" data-design-text-token="title-lg">Teknik Perkapalan</h2>
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Fokus pada perancangan konstruksi lambung kapal, hidrodinamika, dan teknologi galangan.</p>
+      </article>
+
+      <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between">
+          <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md" data-design-text-token="label-md">S1</span>
+          <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Fakultas Ilmu Kelautan</span>
+        </div>
+        <h2 class="font-title text-title-lg text-navy-deep" data-design-text-token="title-lg">Oseanografi</h2>
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Mempelajari dinamika arus laut, pemodelan gelombang, dan survei hidrografi.</p>
+      </article>
+
+      <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between">
+          <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-navy-deep text-on-navy-deep font-label text-label-md" data-design-text-token="label-md">S2</span>
+          <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Sekolah Pascasarjana</span>
+        </div>
+        <h2 class="font-title text-title-lg text-navy-deep" data-design-text-token="title-lg">Magister Teknologi Maritim</h2>
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Program riset lanjutan rekayasa struktur lepas pantai dan kebijakan kelautan.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="bg-navy-deep text-on-navy-deep px-gutter-md py-gutter-xl flex flex-col gap-gutter-lg">
+    <div class="flex flex-col gap-gutter-sm">
+      <span class="font-headline text-title-lg text-on-navy-deep" data-design-text-token="title-lg">Universitas Maritim Nusantara</span>
+      <p class="font-body text-body-sm text-on-primary-container" data-design-text-token="body-sm">Jl. Pelabuhan Nusantara No. 88, Jakarta Utara 14310</p>
+      <p class="font-body text-body-sm text-on-primary-container" data-design-text-token="body-sm">humas@umn-maritim.ac.id • (021) 4390-8812</p>
+    </div>
+    <div class="grid grid-cols-2 gap-gutter-md border-t border-navy-royal pt-gutter-md font-body text-body-sm text-on-primary-container">
+      <a href="#" data-design-text-token="body-sm">Program Studi</a>
+      <a href="#" data-design-text-token="body-sm">Pelatihan Bahari</a>
+      <a href="#" data-design-text-token="body-sm">Berita &amp; Pengumuman</a>
+      <a href="#" data-design-text-token="body-sm">Jadwal Kapal Latih</a>
+    </div>
+    <p class="font-body text-body-sm text-on-primary-container border-t border-navy-royal pt-gutter-md" data-design-text-token="body-sm">
+      © 2026 Universitas Maritim Nusantara.
+    </p>
+  </footer>
+  <script>(function(){var b=document.getElementById('mobile-menu-toggle'),p=document.getElementById('mobile-menu-panel');if(b&&p){b.addEventListener('click',function(){var h=p.classList.contains('hidden');p.classList.toggle('hidden',!h);b.setAttribute('aria-expanded',h?'true':'false');});}})();</script>
+
+
+</body></html>

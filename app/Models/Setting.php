@@ -1,0 +1,24 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Setting extends Model
+{
+    use HasFactory;
+
+    protected $fillable = [
+        'key',
+        'value',
+    ];
+
+    /**
+     * Ambil seluruh pengaturan sebagai pasangan key => value.
+     */
+    public static function values(): array
+    {
+        return static::query()->pluck('value', 'key')->all();
+    }
+}

@@ -1,0 +1,55 @@
+# syntax=docker/dockerfile:1
+
+# Tahap 1: kompilasi aset frontend (Vite, Tailwind, Alpine.js).
+FROM node:22-alpine AS frontend
+WORKDIR /app
+
+COPY package.json package-lock.json ./
+RUN npm ci
+
+COPY . .
+RUN npm run build
+
+# Tahap 2: instal dependensi PHP produksi tanpa script artisan.
+FROM composer:2 AS vendor
+WORKDIR /app
+
+COPY composer.json composer.lock ./
+RUN composer install \
+    --no-dev \
+    --no-interaction \
+    --no-progress \
+    --prefer-dist \
+    --no-scripts \
+    --no-autoloader \
+    --ignore-platform-reqs
+
+COPY . .
+RUN composer dump-autoload \
+    --no-dev \
+    --optimize \
+    --classmap-authoritative \
+    --no-scripts
+
+# Tahap 3: runtime FrankenPHP untuk Vercel Container Runtime.
+FROM dunglas/frankenphp:1-php8.4 AS runtime
+WORKDIR /app
+
+RUN install-php-extensions pdo_pgsql
+
+COPY --from=vendor /app /app
+COPY --from=frontend /app/public/build /app/public/build
+COPY Caddyfile /etc/caddy/Caddyfile
+
+RUN mkdir -p \
+        storage/app/public \
+        storage/framework/cache/data \
+        storage/framework/sessions \
+        storage/framework/views \
+        storage/logs \
+        bootstrap/cache \
+    && chown -R www-data:www-data storage bootstrap/cache
+
+EXPOSE 80
+
+CMD ["frankenphp", "run", "--config", "/etc/caddy/Caddyfile"]

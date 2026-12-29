@@ -72,9 +72,9 @@
             <div class="bg-surface border border-outline-variant rounded-panel p-5 flex flex-col gap-4">
                 <h2 class="font-title text-title-md text-navy-deep">Gambar Sampul</h2>
 
-                @if ($post->cover_image)
+                @if ($post->cover_image && \Illuminate\Support\Facades\Storage::exists($post->cover_image))
                     <img
-                        src="{{ \Illuminate\Support\Facades\Storage::disk(config('filesystems.default'))->url($post->cover_image) }}"
+                        src="{{ \Illuminate\Support\Facades\Storage::url($post->cover_image) }}"
                         alt="Gambar sampul berita {{ $post->title }}"
                         class="w-full h-40 object-cover rounded-button border border-outline-variant"
                     >

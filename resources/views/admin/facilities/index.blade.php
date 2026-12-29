@@ -40,9 +40,9 @@
                             <tr class="border-b border-outline-variant last:border-b-0">
                                 <td class="px-4 py-3 font-body text-body-sm text-on-surface tabular-nums">{{ $facility->sort_order }}</td>
                                 <td class="px-4 py-3">
-                                    @if ($facility->image)
+                                    @if ($facility->image && \Illuminate\Support\Facades\Storage::exists($facility->image))
                                         <img
-                                            src="{{ \Illuminate\Support\Facades\Storage::disk(config('filesystems.default'))->url($facility->image) }}"
+                                            src="{{ \Illuminate\Support\Facades\Storage::url($facility->image) }}"
                                             alt="Gambar fasilitas {{ $facility->name }}"
                                             class="w-20 h-14 object-cover rounded-button border border-outline-variant"
                                         >

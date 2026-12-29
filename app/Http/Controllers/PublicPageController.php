@@ -420,7 +420,20 @@ class PublicPageController extends Controller
 
     private function imageUrl(?string $path, string $fallback): string
     {
-        return Storage::disk(config('filesystems.default'))->url($path ?: $fallback);
+        if ($path !== null && $path !== '' && Storage::exists($path)) {
+            return Storage::url($path);
+        }
+
+        if (Storage::exists($fallback)) {
+            return Storage::url($fallback);
+        }
+
+        $placeholder = '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450">'
+            .'<rect width="100%" height="100%" fill="#0b2c4d"/>'
+            .'<text x="50%" y="50%" fill="#ffffff" font-family="sans-serif" font-size="28" text-anchor="middle">Gambar belum tersedia</text>'
+            .'</svg>';
+
+        return 'data:image/svg+xml;charset=UTF-8,'.rawurlencode($placeholder);
     }
 
     private function plainText(?string $text): string

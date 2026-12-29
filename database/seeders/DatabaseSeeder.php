@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
             PostSeeder::class,
             AnnouncementSeeder::class,
             TrainingShipScheduleSeeder::class,
+            SampleImageSeeder::class,
         ]);
     }
 }

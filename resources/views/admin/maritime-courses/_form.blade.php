@@ -73,9 +73,9 @@
             <div class="bg-surface border border-outline-variant rounded-panel p-5 flex flex-col gap-4">
                 <h2 class="font-title text-title-md text-navy-deep">Gambar Pelatihan</h2>
 
-                @if ($course->image)
+                @if ($course->image && \Illuminate\Support\Facades\Storage::exists($course->image))
                     <img
-                        src="{{ \Illuminate\Support\Facades\Storage::disk(config('filesystems.default'))->url($course->image) }}"
+                        src="{{ \Illuminate\Support\Facades\Storage::url($course->image) }}"
                         alt="Gambar pelatihan {{ $course->name }}"
                         class="w-full h-40 object-cover rounded-button border border-outline-variant"
                     >

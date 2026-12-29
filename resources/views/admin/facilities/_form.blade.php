@@ -55,9 +55,9 @@
         <div class="bg-surface border border-outline-variant rounded-panel p-5 flex flex-col gap-4 h-fit">
             <h2 class="font-title text-title-md text-navy-deep">Gambar Fasilitas</h2>
 
-            @if ($facility->image)
+            @if ($facility->image && \Illuminate\Support\Facades\Storage::exists($facility->image))
                 <img
-                    src="{{ \Illuminate\Support\Facades\Storage::disk(config('filesystems.default'))->url($facility->image) }}"
+                    src="{{ \Illuminate\Support\Facades\Storage::url($facility->image) }}"
                     alt="Gambar fasilitas {{ $facility->name }}"
                     class="w-full h-40 object-cover rounded-button border border-outline-variant"
                 >

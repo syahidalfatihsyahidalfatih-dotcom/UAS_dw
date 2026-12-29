@@ -13,7 +13,8 @@ return [
     |
     */
 
-    'default' => env('FILESYSTEM_DISK', 'public'),
+    // Lokal memakai disk public; produksi memakai s3 bila FILESYSTEM_DISK=s3.
+    'default' => env('FILESYSTEM_DISK') === 's3' ? 's3' : 'public',
 
     /*
     |--------------------------------------------------------------------------

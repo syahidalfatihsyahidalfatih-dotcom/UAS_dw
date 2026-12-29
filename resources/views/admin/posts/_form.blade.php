@@ -74,7 +74,7 @@
 
                 @if ($post->cover_image)
                     <img
-                        src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($post->cover_image) }}"
+                        src="{{ \Illuminate\Support\Facades\Storage::disk(config('filesystems.default'))->url($post->cover_image) }}"
                         alt="Gambar sampul berita {{ $post->title }}"
                         class="w-full h-40 object-cover rounded-button border border-outline-variant"
                     >

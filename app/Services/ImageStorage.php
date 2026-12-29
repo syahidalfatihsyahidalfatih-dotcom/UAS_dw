@@ -6,15 +6,18 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 
 /**
- * Menyimpan dan menghapus gambar unggahan pada disk publik Laravel.
+ * Menyimpan dan menghapus gambar unggahan pada disk default Laravel.
  */
 class ImageStorage
 {
-    private string $disk = 'public';
+    private function disk(): string
+    {
+        return config('filesystems.default');
+    }
 
     public function store(UploadedFile $file, string $folder): string
     {
-        return $file->store($folder, $this->disk);
+        return $file->store($folder, $this->disk());
     }
 
     /**
@@ -41,6 +44,6 @@ class ImageStorage
             return;
         }
 
-        Storage::disk($this->disk)->delete($path);
+        Storage::disk($this->disk())->delete($path);
     }
 }

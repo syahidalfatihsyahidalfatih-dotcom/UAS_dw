@@ -57,7 +57,7 @@
 
             @if ($facility->image)
                 <img
-                    src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($facility->image) }}"
+                    src="{{ \Illuminate\Support\Facades\Storage::disk(config('filesystems.default'))->url($facility->image) }}"
                     alt="Gambar fasilitas {{ $facility->name }}"
                     class="w-full h-40 object-cover rounded-button border border-outline-variant"
                 >

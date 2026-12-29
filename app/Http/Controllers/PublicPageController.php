@@ -420,7 +420,7 @@ class PublicPageController extends Controller
 
     private function imageUrl(?string $path, string $fallback): string
     {
-        return Storage::disk('public')->url($path ?: $fallback);
+        return Storage::disk(config('filesystems.default'))->url($path ?: $fallback);
     }
 
     private function plainText(?string $text): string

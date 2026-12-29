@@ -75,7 +75,7 @@
 
                 @if ($course->image)
                     <img
-                        src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($course->image) }}"
+                        src="{{ \Illuminate\Support\Facades\Storage::disk(config('filesystems.default'))->url($course->image) }}"
                         alt="Gambar pelatihan {{ $course->name }}"
                         class="w-full h-40 object-cover rounded-button border border-outline-variant"
                     >

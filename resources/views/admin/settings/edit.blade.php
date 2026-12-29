@@ -66,7 +66,7 @@
 
                     @if (! empty($settings['rector_photo']))
                         <img
-                            src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($settings['rector_photo']) }}"
+                            src="{{ \Illuminate\Support\Facades\Storage::disk(config('filesystems.default'))->url($settings['rector_photo']) }}"
                             alt="Foto rektor {{ $settings['rector_name'] ?? '' }}"
                             class="w-28 h-28 object-cover rounded-full border-2 border-gold"
                         >
